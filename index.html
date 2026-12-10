@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyNet Solusindo | Jasa Servis Komputer & Laptop Profesional di Surakarta</title>
+  <meta name="description" content="Servis Transparan, Dompet Aman. Jasa servis komputer, laptop, dan solusi jaringan profesional di Surakarta. Ganti RAM, SSD, LCD, Instal Ulang OS, & Maintenance.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display (Medium Serif Accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- External Refined Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if (localStorage.getItem('skynet-night-mode') === 'true') {
+      document.documentElement.classList.add('night-mode');
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- Brief Initial / Refresh Loading Overlay (~0.5s, SlideTabs Aesthetic, Theme-Aware) -->
+  <div id="page-loader" class="fixed inset-0 z-[200] flex items-center justify-center bg-white transition-opacity duration-300">
+    <div id="loader-pill" class="relative flex items-center gap-3 rounded-full border-2 border-black bg-white px-5 py-2.5 shadow-xl overflow-hidden">
+      <span id="loader-slide-bg" class="absolute inset-y-1 left-1 rounded-full bg-black"></span>
+      <span class="relative z-10 flex items-center gap-2.5 text-white mix-blend-difference">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <span class="text-xs sm:text-sm font-bold uppercase tracking-widest">SkyNet Solusindo</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- SaaS Background Tech Grid & Ambient Radial Light -->
+  <div class="saas-grid-bg"></div>
+  <div class="saas-ambient-orb orb-1"></div>
+  <div class="saas-ambient-orb orb-2"></div>
+  <div class="saas-ambient-orb orb-3"></div>
+
+  <!-- Water Ripple / Drop Wave Background Canvas -->
+  <canvas id="water-ripple-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[2]" aria-hidden="true"></canvas>
+
+  <!-- SVG Underwater Ripple Displacement Filter (for Police Tape) -->
+  <svg class="hidden" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="water-ripple-filter" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence id="water-turbulence" type="fractalNoise" baseFrequency="0.02 0.04" numOctaves="2" result="noise" />
+        <feDisplacementMap id="water-displacement" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Progressive Bottom Viewport Frosted Blur (Does not cover floating buttons) -->
+  <div id="viewport-frost-bottom" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Top Minimal Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Navigation Bar (Smooth Cascade Entrance) -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-slate-200/80 transition-all duration-300 entry-ui-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3.5 group focus:outline-none rounded-2xl p-1">
+          <div class="w-11 h-11 rounded-2xl bg-slate-900 text-white flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shadow-md">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg font-bold tracking-tight text-slate-900 group-hover:text-slate-700 transition-colors">SkyNet Solusindo</span>
+            <span class="text-[11px] font-medium tracking-wide text-slate-500">Servis Transparan, Dompet Aman</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links: 21st.dev SlideTabs -->
+        <nav class="hidden md:flex items-center mx-auto">
+          <ul id="slide-tabs" class="relative mx-auto flex w-fit rounded-full border-[1.5px] border-black bg-white p-1 transition-colors duration-300">
+            <li class="slide-tab relative z-10 block px-3 py-1.5 text-[11px] uppercase font-bold tracking-wider text-white mix-blend-difference md:px-4 md:py-1.5 md:text-xs">
+              <a href="#home" class="block">Home</a>
+            </li>
+            <li class="slide-tab relative z-10 block px-3 py-1.5 text-[11px] uppercase font-bold tracking-wider text-white mix-blend-difference md:px-4 md:py-1.5 md:text-xs">
+              <a href="#layanan" class="block">Layanan</a>
+            </li>
+            <li class="slide-tab relative z-10 block px-3 py-1.5 text-[11px] uppercase font-bold tracking-wider text-white mix-blend-difference md:px-4 md:py-1.5 md:text-xs">
+              <a href="#keunggulan" class="block">Keunggulan</a>
+            </li>
+            <li class="slide-tab relative z-10 block px-3 py-1.5 text-[11px] uppercase font-bold tracking-wider text-white mix-blend-difference md:px-4 md:py-1.5 md:text-xs">
+              <a href="#galeri" class="block">Dokumentasi</a>
+            </li>
+            <li class="slide-tab relative z-10 block px-3 py-1.5 text-[11px] uppercase font-bold tracking-wider text-white mix-blend-difference md:px-4 md:py-1.5 md:text-xs">
+              <a href="#kontak" class="block">Kontak</a>
+            </li>
+            <li id="slide-tabs-cursor" class="absolute z-0 top-1 bottom-1 rounded-full bg-black pointer-events-none"></li>
+          </ul>
+        </nav>
+
+        <!-- Mobile Menu Hamburger Button -->
+        <div class="flex md:hidden">
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="p-2.5 rounded-2xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 bg-white/95 backdrop-blur-xl px-5 pt-3 pb-6 space-y-3">
+      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-100">Home</a>
+      <a href="#layanan" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-100">Layanan</a>
+      <a href="#keunggulan" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-100">Keunggulan</a>
+      <a href="#galeri" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-100">Dokumentasi</a>
+      <a href="#kontak" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-100">Kontak</a>
+      <div class="pt-3">
+        <a href="https://wa.me/6285776291336?text=Halo%20SkyNet%20Solusindo,%20saya%20ingin%20konsultasi%20servis" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="w-full flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-bold text-white bg-slate-900 rounded-full shadow-md">
+          Konsultasi Gratis via WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section (With 3D Perspective Circular Orbit Background Carousel & Cursor Parallax Reaction) -->
+    <section id="home" class="relative pt-20 pb-28 md:pt-28 md:pb-36 overflow-hidden flex flex-col items-center justify-center cursor-default">
+      
+      <!-- 3D AUTO-SCROLLING CURVED CAROUSEL (ALL 6 ASSETS FROM foto/) -->
+      <div class="hero-3d-bg-wrap">
+        <div id="hero-curved-stage" class="hero-3d-stage">
+          <div class="hero-3d-card" data-angle="0">
+            <img src="foto/workshop-teknisi.jpeg" alt="Workshop & Teknisi SkyNet Solusindo" />
+            <div class="hero-3d-card-overlay"></div>
+          </div>
+          <div class="hero-3d-card" data-angle="60">
+            <img src="foto/servis-hardware.jpeg" alt="Servis Hardware Komputer & Laptop" />
+            <div class="hero-3d-card-overlay"></div>
+          </div>
+          <div class="hero-3d-card" data-angle="120">
+            <img src="foto/servis-software.jpeg" alt="Troubleshooting OS & Software" />
+            <div class="hero-3d-card-overlay"></div>
+          </div>
+          <div class="hero-3d-card" data-angle="180">
+            <img src="foto/images.jpg" alt="Pembersihan & Thermal Paste" />
+            <div class="hero-3d-card-overlay"></div>
+          </div>
+          <div class="hero-3d-card" data-angle="240">
+            <img src="foto/images (1).jpg" alt="Troubleshooting Lapangan" />
+            <div class="hero-3d-card-overlay"></div>
+          </div>
+          <div class="hero-3d-card" data-angle="300">
+            <img src="foto/images (2).jpg" alt="Quality Control & Garansi" />
+            <div class="hero-3d-card-overlay"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Particles Canvas -->
+      <canvas id="hero-particles" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+      <!-- Subtle background gradient mask to ensure perfect text contrast & readability -->
+      <div class="hero-bg-mask"></div>
+
+      <!-- Foreground Centered Content -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center w-full">
+        
+        <!-- Animated Intro Brand Notice: SkyNet Solusindo -->
+        <div id="hero-brand-focus" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold tracking-wide uppercase mb-6 shadow-md entry-ui-element saas-pill-glow">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span>SkyNet Solusindo • Surakarta</span>
+          <span class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-slate-800 text-emerald-400 border border-slate-700">ONLINE</span>
+        </div>
+
+        <!-- Headline: Starts animating immediately on load, word-by-word -->
+        <h1 class="hero-main-title word-reveal-title text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.22] mb-6">
+          <span class="reveal-word">Jasa</span>
+          <span class="reveal-word">Servis</span>
+          <span class="reveal-word font-serif-accent text-slate-800">Komputer</span>
+          <span class="reveal-word">&amp;</span>
+          <span class="reveal-word font-serif-accent text-slate-800">Laptop</span>
+          <br class="hidden sm:inline" />
+          <span class="reveal-word font-serif-accent text-slate-800">Profesional</span>
+          <span class="reveal-word">di</span>
+          <span class="reveal-word">Surakarta</span>
+        </h1>
+
+        <!-- Subheadline (Cascade in right after headline) -->
+        <p id="hero-subheadline" class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 font-normal leading-relaxed mb-10 entry-ui-element">
+          Solusi tuntas perbaikan hardware <span class="text-slate-900 font-semibold">(Ganti RAM, SSD, Layar/LCD)</span> dan penanganan software terpercaya <span class="text-slate-900 font-semibold">(Instal Ulang OS, Basmi Virus, &amp; Troubleshooting Jaringan)</span>.
+        </p>
+
+        <!-- Dynamic Shrinking Pop-Up & Morphing Button (Zero Flicker, Centered Shrink) -->
+        <div id="hero-cta-wrapper" class="flex items-center justify-center mb-12 entry-ui-element">
+          <div class="btn-morph-wrapper">
+            <a href="https://wa.me/6285776291336?text=Halo%20SkyNet%20Solusindo,%20saya%20ingin%20konsultasi%20servis" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="morph-btn group">
+              
+              <div class="morph-btn-content">
+                <!-- State 1: "Konsultasi Gratis via WhatsApp" -->
+                <span class="text-original-state font-bold text-sm sm:text-base">
+                  <span class="morph-word">Konsultasi</span>
+                  <span class="morph-word">Gratis</span>
+                  <span class="morph-word">via</span>
+                  <span class="morph-word">WhatsApp</span>
+                  <svg class="morph-icon-wa w-4 h-4 ml-1.5 fill-current inline-block" viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                  </svg>
+                </span>
+
+                <!-- State 2: Pure "Contact Now" (Zero flicker, centered contract) -->
+                <span class="text-hover-state font-extrabold text-sm sm:text-base">
+                  <span class="contact-word">Contact</span>
+                  <span class="contact-word">Now</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Trust Features Mini-list (Centered) -->
+        <div id="hero-trust-list" class="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-500 entry-ui-element">
+          <span class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 border border-slate-200/80 shadow-xs hover:border-slate-400 transition-colors">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg> 
+            Tanpa Biaya Tersembunyi
+          </span>
+          <span class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 border border-slate-200/80 shadow-xs hover:border-slate-400 transition-colors">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg> 
+            Suku Cadang Berkualitas
+          </span>
+          <span class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 border border-slate-200/80 shadow-xs hover:border-slate-400 transition-colors">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg> 
+            Garansi Purna Jual Aman
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Trust Metrics Section (Card Reactive with Co-Rotating 3D Outline Spotlight) -->
+    <section class="py-12 bg-white/60 border-y border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="trust-metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          
+          <div class="card-reactive-wrapper">
+            <div class="card-reactive-3d p-6 cursor-default">
+              <div class="card-3d-spotlight-border"></div>
+              <p class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight counter-val" data-target="100" data-suffix="%">0%</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-700 mt-2">Transparan &amp; Jujur</p>
+              <p class="text-[11px] text-slate-500 mt-1">Estimasi biaya terbuka di awal</p>
+            </div>
+          </div>
+
+          <div class="card-reactive-wrapper">
+            <div class="card-reactive-3d p-6 cursor-default">
+              <div class="card-3d-spotlight-border"></div>
+              <p class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight counter-val" data-target="99" data-suffix="%">0%</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-700 mt-2">Masalah Terselesaikan</p>
+              <p class="text-[11px] text-slate-500 mt-1">Hardware &amp; software tuntas</p>
+            </div>
+          </div>
+
+          <div class="card-reactive-wrapper">
+            <div class="card-reactive-3d p-6 cursor-default">
+              <div class="card-3d-spotlight-border"></div>
+              <p class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight counter-val" data-target="1" data-suffix=" Hari">0</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-700 mt-2">Pengerjaan Ekspres</p>
+              <p class="text-[11px] text-slate-500 mt-1">Diagnosa cepat &amp; tepat</p>
+            </div>
+          </div>
+
+          <div class="card-reactive-wrapper">
+            <div class="card-reactive-3d p-6 cursor-default">
+              <div class="card-3d-spotlight-border"></div>
+              <p class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight counter-val" data-target="100" data-suffix="%">0%</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-700 mt-2">Ada Garansi Layanan</p>
+              <p class="text-[11px] text-slate-500 mt-1">Pengecekan kembali gratis</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Marquee Trust Ticker -->
+    <div class="py-6 bg-white/60 border-y border-slate-200/70 overflow-hidden">
+      <div class="marquee-wrapper">
+        <div class="marquee-track">
+          <!-- first copy -->
+          <span class="marquee-item"><span class="marquee-dot"></span>Hardware &amp; Software</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Ganti RAM &amp; SSD</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Instal Ulang OS</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Basmi Virus &amp; Malware</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Setup MikroTik</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Ganti LCD &amp; Layar</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Garansi Purna Jual</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Transparan &amp; Jujur</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Teknisi Berpengalaman</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Surakarta &amp; Sekitarnya</span>
+          <!-- second copy for seamless loop -->
+          <span class="marquee-item"><span class="marquee-dot"></span>Hardware &amp; Software</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Ganti RAM &amp; SSD</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Instal Ulang OS</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Basmi Virus &amp; Malware</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Setup MikroTik</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Ganti LCD &amp; Layar</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Garansi Purna Jual</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Transparan &amp; Jujur</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Teknisi Berpengalaman</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Surakarta &amp; Sekitarnya</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Running Certification Logos (Randomized from certification/1-4.png) -->
+    <div class="py-3.5 bg-white/40 border-b border-slate-200/70 overflow-hidden">
+      <div class="marquee-wrapper">
+        <div id="cert-marquee-track" class="cert-marquee-track">
+          <!-- Randomized certification logos rendered by main.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Dedicated Section: OUR CATALOG (Half-Hidden Bottom Reveal on Hover, Zero Layout Shift) -->
+    <section id="our-catalog-section" class="pt-14 pb-4 md:pt-20 md:pb-6 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-center">
+        <div class="our-catalog-reveal" aria-label="OUR CATALOG">
+          <span class="catalog-text">OUR CATALOG</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="layanan" class="pt-8 pb-10 md:pt-10 md:pb-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Katalog Layanan</p>
+          <h2 class="word-reveal-title text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+            Solusi Servis Terarah Sesuai Masalah
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Biaya terjangkau dengan estimasi terbuka sebelum pengerjaan. Sesuai moto resmi kami: <span class="text-slate-900 font-semibold italic">&ldquo;Servis Transparan, Dompet Aman&rdquo;</span>.
+          </p>
+        </div>
+
+        <!-- 3 Columns 3D Cards with Co-Rotating Spotlight Outline -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Card 1: Perbaikan Hardware -->
+          <div class="card-reactive-wrapper">
+            <div class="card-reactive-3d p-6 justify-between">
+              <div class="card-3d-spotlight-border"></div>
+              <div>
+                <div class="aspect-video w-full rounded-2xl overflow-hidden mb-6 bg-slate-100 cursor-pointer preview-trigger relative group" 
+                     data-full-img="foto/servis-hardware.jpeg" 
+                     data-caption="Perbaikan Hardware & Komponen Komputer/Laptop di SkyNet Solusindo">
+                  <img src="foto/servis-hardware.jpeg" 
+                       alt="Perbaikan Hardware SkyNet Solusindo" 
+                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                       loading="lazy" />
+                  <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors"></div>
+                  <div class="absolute top-3 left-3">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 text-slate-800 shadow-sm">
+                      Hardware
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 mb-3">
+                  <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-900 flex items-center justify-center flex-shrink-0 font-bold">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold text-slate-900">Perbaikan Hardware</h3>
+                </div>
+
+                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                  Penanganan komponen fisik rusak atau upgrade performa: Ganti RAM, SSD kencang, Layar/LCD Laptop pecah/garis, baterai, dan keyboard.
+                </p>
+                
+                <ul class="space-y-2.5 mb-8 text-xs font-medium text-slate-700">
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+                    Ganti &amp; Upgrade SSD / RAM
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+                    Penggantian Layar &amp; LCD Laptop
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+                    Perbaikan Port &amp; Thermal Paste
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <a href="https://wa.me/6285776291336?text=Halo%20SkyNet%20Solusindo,%20saya%20tertarik%20dengan%20layanan%20Perbaikan%20Hardware%20(RAM/SSD/LCD)." 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="btn-service-morph w-full py-3.5 px-5 text-sm font-bold">
+                  <span class="service-word-orig">
+                    <span>Pilih Layanan</span>
+                    <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </span>
+                  <span class="service-word-hover">
+                    <span>Contact Now</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Penanganan Software -->
+          <div class="card-reactive-wrapper">
+            <div class="card-reactive-3d p-6 justify-between">
+              <div class="card-3d-spotlight-border"></div>
+              <div>
+                <div class="aspect-video w-full rounded-2xl overflow-hidden mb-6 bg-slate-100 cursor-pointer preview-trigger relative group" 
+                     data-full-img="foto/servis-software.jpeg" 
+                     data-caption="Penanganan Software, Sistem Operasi, & Troubleshooting Komputer">
+                  <img src="foto/servis-software.jpeg" 
+                       alt="Penanganan Software SkyNet Solusindo" 
+                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                       loading="lazy" />
+                  <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors"></div>
+                  <div class="absolute top-3 left-3">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 text-slate-800 shadow-sm">
+                      Software
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 mb-3">
+                  <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-900 flex items-center justify-center flex-shrink-0 font-bold">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold text-slate-900">Penanganan Software</h3>
+                </div>
+
+                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                  Pemulihan sistem operasi lemot, error bluescreen, malware berbahaya, hingga tuning optimalisasi kinerja perangkat harian Anda.
+                </p>
+                
+                <ul class="space-y-2.5 mb-8 text-xs font-medium text-slate-700">
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+                    Instal Ulang OS (Windows / Linux)
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+                    Cleansing Virus, Malware, &amp; Ransomware
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+                    Optimalisasi System &amp; Driver Setup
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <a href="https://wa.me/6285776291336?text=Halo%20SkyNet%20Solusindo,%20saya%20tertarik%20dengan%20layanan%20Penanganan%20Software%20(OS/Virus/Optimasi)." 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="btn-service-morph w-full py-3.5 px-5 text-sm font-bold">
+                  <span class="service-word-orig">
+                    <span>Pilih Layanan</span>
+                    <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </span>
+                  <span class="service-word-hover">
+                    <span>Contact Now</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Maintenance & Troubleshooting -->
+          <div class="card-reactive-wrapper">
+            <div class="card-reactive-3d p-6 justify-between">
+              <div class="card-3d-spotlight-border"></div>
+              <div>
+                <div class="aspect-video w-full rounded-2xl overflow-hidden mb-6 bg-slate-100 cursor-pointer preview-trigger relative group" 
+                     data-full-img="foto/workshop-teknisi.jpeg" 
+                     data-caption="Maintenance, Diagnostik Mesin, & Setup Jaringan MikroTik">
+                  <img src="foto/workshop-teknisi.jpeg" 
+                       alt="Maintenance & Troubleshooting SkyNet Solusindo" 
+                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                       loading="lazy" />
+                  <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors"></div>
+                  <div class="absolute top-3 left-3">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 text-slate-800 shadow-sm">
+                      Maintenance
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 mb-3">
+                  <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-900 flex items-center justify-center flex-shrink-0 font-bold">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold text-slate-900">Maintenance &amp; Troubleshooting</h3>
+                </div>
+
+                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                  Diagnostik komprehensif mendalam untuk mendeteksi akar masalah, perawatan kebersihan mesin berkala, serta setup system terintegrasi.
+                </p>
+                
+                <ul class="space-y-2.5 mb-8 text-xs font-medium text-slate-700">
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+                    Analisa Mendalam Kerusakan Mesin
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+                    Perawatan Rutin &amp; Pembersihan Debu
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+                    Setup System Kantor / Personal
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <a href="https://wa.me/6285776291336?text=Halo%20SkyNet%20Solusindo,%20saya%20tertarik%20dengan%20layanan%20Maintenance%20&%20Troubleshooting." 
+                 target="_blank" 
+                 rel="noopener noreferrer" 
+                 class="btn-service-morph w-full py-3.5 px-5 text-sm font-bold">
+                <span class="service-word-orig">
+                  <span>Pilih Layanan</span>
+                  <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </span>
+                <span class="service-word-hover">
+                  <span>Contact Now</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Dedicated Section: Layanan yang Tersedia (Scaled Proportional Card) -->
+    <section id="layanan-arc" class="py-6 md:py-10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-center">
+        <div class="card-reactive-wrapper w-full sm:w-fit max-w-full">
+          <div class="card-reactive-3d px-6 py-6 sm:px-9 sm:py-8 overflow-hidden">
+            <div class="card-3d-spotlight-border"></div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10">
+              <div class="text-center sm:text-left flex-shrink-0">
+                <h2 class="w-[190px] sm:w-[230px] mx-auto sm:mx-0 text-3xl sm:text-4xl font-extrabold text-slate-900 uppercase leading-tight space-y-1">
+                  <span class="flex justify-between w-full"><span>L</span><span>A</span><span>Y</span><span>A</span><span>N</span><span>A</span><span>N</span></span>
+                  <span class="flex justify-between w-full"><span>Y</span><span>A</span><span>N</span><span>G</span></span>
+                  <span class="flex justify-between w-full"><span>T</span><span>E</span><span>R</span><span>S</span><span>E</span><span>D</span><span>I</span><span>A</span></span>
+                </h2>
+              </div>
+              <div class="w-full sm:w-[450px] flex justify-center">
+                <div id="arc-picker"
+                     role="listbox"
+                     aria-label="Layanan yang tersedia"
+                     class="relative w-full h-[285px] select-none overflow-y-hidden overflow-x-visible flex items-center">
+                  <div id="arc-picker-track" class="relative w-full h-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- Why Choose Us / Keunggulan (3 Pillars Section - EXACT TEXT PRESERVED) -->
+  <section id="keunggulan" class="pt-12 pb-20 md:pt-16 md:pb-28 bg-white/70 border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Mengapa Memilih Kami</p>
+        <h2 class="word-reveal-title text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          Standar Kerja Profesional &amp; Bergaransi
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Komitmen kami untuk memberikan kualitas terbaik, teknisi bersertifikasi, serta kenyamanan tanpa rasa was-was.
+        </p>
+      </div>
+
+      <!-- Live SaaS Diagnostic Interactive Terminal Simulator -->
+      <div class="mb-14 max-w-4xl mx-auto rounded-3xl bg-slate-950 text-slate-200 border border-slate-800 shadow-2xl overflow-hidden saas-terminal-box">
+        <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900/90 border-b border-slate-800 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+            <span class="ml-3 font-mono text-[11px] text-slate-400">skynet-diagnostic-core ~ inspection-mode</span>
+          </div>
+          <div class="flex items-center gap-2 font-mono text-[11px] text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            LIVE SYSTEM TELEMETRY
+          </div>
+        </div>
+        <div class="p-6 font-mono text-xs sm:text-sm space-y-3 bg-gradient-to-b from-slate-950 to-slate-900/90">
+          <div class="flex items-start gap-2">
+            <span class="text-emerald-400 font-bold flex-shrink-0 mt-0.5">$</span>
+            <span class="terminal-typed text-slate-300" data-text="Inisialisasi modul inspeksi hardware & jaringan MikroTik Surakarta..."></span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="text-emerald-400 font-bold flex-shrink-0 mt-0.5">→</span>
+            <span class="terminal-typed" data-text="Status hardware: HEALTHY  |  Latensi link lokal: <1ms  |  Teknisi: ONLINE"></span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="text-cyan-400 font-bold flex-shrink-0 mt-0.5">✓</span>
+            <span class="terminal-typed text-cyan-300" data-text="Protokol garansi aktif: 30 Hari Pengawalan Purna Jual & Pendampingan Teknisi."><span class="terminal-cursor"></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Pillar 1 -->
+        <div class="card-reactive-wrapper">
+          <div class="card-reactive-3d p-8 justify-between">
+            <div class="card-3d-spotlight-border"></div>
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-3xl font-extrabold text-slate-300">01</span>
+                <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-800 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-3 tracking-tight">Teknisi Paham MikroTik</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Konfigurasi dikerjakan oleh teknisi yang memahami pengaturan jaringan, mulai dari pembagian bandwidth sampai pembatasan kecepatan internet.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-500">
+              <span>MikroTik RouterOS Specialist</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="card-reactive-wrapper">
+          <div class="card-reactive-3d p-8 justify-between">
+            <div class="card-3d-spotlight-border"></div>
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-3xl font-extrabold text-slate-300">02</span>
+                <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-800 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-3 tracking-tight">Pengerjaan Cepat dan Rapi</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Pengaturan disesuaikan dengan kebutuhan jaringan agar koneksi antarperangkat tetap lancar dan pembagian bandwidth lebih teratur.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-500">
+              <span>Clean Cabling &amp; Optimization</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="card-reactive-wrapper">
+          <div class="card-reactive-3d p-8 justify-between">
+            <div class="card-3d-spotlight-border"></div>
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-3xl font-extrabold text-slate-300">03</span>
+                <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-800 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-3 tracking-tight">Ada Garansi Layanan</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Jika konfigurasi mengalami kendala setelah pengerjaan, pelanggan bisa menghubungi kami untuk mendapatkan bantuan dan pengecekan kembali.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-500">
+              <span>Garansi Purna Jual Responsif</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  <!-- Visual Interactive Gallery / Workshop Documentation -->
+  <section id="galeri" class="pt-20 pb-8 md:pt-28 md:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Dokumentasi Kerja</p>
+          <h2 class="word-reveal-title text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+            Aktivitas Workshop &amp; Teknisi Lapangan
+          </h2>
+        </div>
+        <p class="text-slate-600 text-sm max-w-md mt-4 md:mt-0">
+          Dokumentasi langsung pengerjaan servis laptop, penggantian suku cadang, dan setting jaringan oleh teknisi SkyNet Solusindo di Surakarta.
+        </p>
+      </div>
+
+      <!-- 21st.dev Gallery Model Accordion -->
+      <div id="workshop-accordion" class="w-full flex flex-col items-center justify-center">
+        <div id="accordion-gallery-track" class="w-fit max-w-full mx-auto flex items-center justify-center gap-1.5 sm:gap-2.5 pb-6 pt-4 overflow-hidden">
+          <!-- Accordion items rendered dynamically by main.js -->
+        </div>
+      </div>
+
+      <!-- Accordion Detail Modal -->
+      <div id="accordion-modal" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-white/40 backdrop-blur-lg transition-opacity duration-200">
+        <div id="accordion-modal-backdrop" class="absolute inset-0"></div>
+        <div class="relative z-10 w-full max-w-[460px] rounded-2xl overflow-hidden shadow-2xl border border-slate-200/80 bg-slate-900">
+          <button id="accordion-modal-close" type="button" aria-label="Tutup Detail" class="absolute top-3 right-3 z-20 p-2 rounded-full bg-black/50 text-white hover:bg-black/80 transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+          <img id="accordion-modal-img" src="" alt="Detail Workshop" class="w-full h-[360px] sm:h-[400px] object-cover block" />
+          <article class="bg-white/85 backdrop-blur-md p-4 sm:p-5 border-t border-slate-200/60">
+            <h3 id="accordion-modal-title" class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1.5"></h3>
+            <p id="accordion-modal-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Holographic Business Card Section (Right below Dokumentasi) -->
+  <section id="business-card-section" class="relative py-8 md:py-12 overflow-hidden">
+    <div id="police-tape-card-container" class="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
+    <div id="police-tape-ripple-overlay" class="absolute inset-0 pointer-events-none z-[1] overflow-hidden opacity-0" style="filter: url(#water-ripple-filter);" aria-hidden="true"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center relative z-10">
+      <div class="holo-card-scene">
+        <div id="holo-business-card" class="holo-card-3d" role="button" tabindex="0" aria-label="Putar Kartu Bisnis 3D">
+          <!-- Front: 1.png -->
+          <div class="holo-card-face holo-card-front">
+            <img src="interested in our work/1.png" alt="SkyNet Solusindo Business Card Front" draggable="false" />
+            <div class="holo-shards-layer"></div>
+          </div>
+          <!-- Back: 2.png -->
+          <div class="holo-card-face holo-card-back">
+            <img src="interested in our work/2.png" alt="SkyNet Solusindo Business Card Back" draggable="false" />
+            <div class="holo-shards-layer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Banner (Symmetrical Center Shrink, Zero Left-Text Disturbance, No Logo Cutoff) -->
+  <section class="py-16 md:py-24 bg-white/60 border-t border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="card-reactive-wrapper">
+        <div class="card-reactive-3d dark-card p-8 sm:p-14 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8 border-slate-900">
+          <div class="card-3d-spotlight-border" style="background: radial-gradient(180px circle at var(--card-cursor-x, 50%) var(--card-cursor-y, 50%), rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 40%, transparent 80%);"></div>
+          
+          <!-- Frozen Text Column: Flex-1 width, never shifts or reacts to button shrink -->
+          <div class="flex-1 text-center md:text-left pr-0 md:pr-6">
+            <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-4 tracking-tight leading-tight">
+              Ada Kendala Komputer, Laptop, atau Jaringan?
+            </h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Konsultasikan sekarang secara langsung tanpa dipungut biaya. Teknisi kami siap memberikan estimasi transparan dan penanganan cepat.
+            </p>
+          </div>
+
+          <!-- Symmetrically Centered Anchor Box for Shrinking Button (Shrinks inwards from both left & right) -->
+          <div class="banner-anchor-box">
+            <a href="https://wa.me/6285776291336?text=Halo%20SkyNet%20Solusindo,%20saya%20butuh%20bantuan%20teknisi" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="btn-banner-morph text-base font-bold">
+              <!-- Word-by-Word Slide Down: Hubungi via WhatsApp -->
+              <span class="banner-word-orig">
+                <span class="banner-word">Hubungi</span>
+                <span class="banner-word">via</span>
+                <span class="banner-word">WhatsApp</span>
+                <svg class="banner-icon-wa w-4 h-4 ml-1.5 fill-current inline-block flex-shrink-0" viewBox="0 0 24 24">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                </svg>
+              </span>
+              <!-- Pure Contact Now state -->
+              <span class="banner-word-hover">
+                <span class="banner-contact-word">Contact</span>
+                <span class="banner-contact-word">Now</span>
+              </span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <!-- Footer & Direct Contact -->
+  <footer id="kontak" class="bg-white border-t border-slate-200/90 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-200">
+        
+        <!-- Left: Brand summary -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <span class="text-xl font-extrabold text-slate-900 tracking-tight">SkyNet Solusindo</span>
+          </div>
+          <p class="text-sm font-bold text-slate-800">
+            &ldquo;Servis Transparan, Dompet Aman&rdquo;
+          </p>
+          <p class="text-xs text-slate-600 leading-relaxed max-w-sm">
+            Mitra reparasi IT, servis komputer/laptop, dan solusi jaringan terpercaya di Kota Surakarta. Transparansi biaya dan kepuasan pelanggan adalah prioritas kami.
+          </p>
+        </div>
+
+        <!-- Center: Quick Nav Links -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900">Navigasi Halaman</h4>
+          <ul class="space-y-2.5 text-xs font-medium">
+            <li><a href="#home" class="text-slate-600 hover:text-slate-900 transition-colors">Home</a></li>
+            <li><a href="#layanan" class="text-slate-600 hover:text-slate-900 transition-colors">Layanan Servis</a></li>
+            <li><a href="#keunggulan" class="text-slate-600 hover:text-slate-900 transition-colors">Keunggulan &amp; Garansi</a></li>
+            <li><a href="#galeri" class="text-slate-600 hover:text-slate-900 transition-colors">Dokumentasi Kerja</a></li>
+            <li><a href="#kontak" class="text-slate-600 hover:text-slate-900 transition-colors">Kontak &amp; Alamat</a></li>
+          </ul>
+        </div>
+
+        <!-- Right: Official Address & Direct WhatsApp -->
+        <div class="md:col-span-4 space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900">Alamat &amp; Kontak Resmi</h4>
+          <div class="text-xs text-slate-700 leading-relaxed flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-slate-900 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <div>
+              <p class="font-bold text-slate-900">SkyNet Solusindo Headquarters</p>
+              <p class="text-slate-600">Jl. Cyberarta Raya No. 45, Blok B7, Manahan, Kota Surakarta, Jawa Tengah 57139</p>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="https://wa.me/6285776291336?text=Halo%20SkyNet%20Solusindo,%20saya%20butuh%20bantuan%20teknisi" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="inline-flex items-center gap-2 text-xs font-bold text-slate-900 hover:text-slate-700 transition-colors">
+              <svg class="w-4 h-4 fill-current text-emerald-600" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+              </svg>
+              <span>WhatsApp: 085776291336</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Notice -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>Copyright &copy; 2026 SkyNet Solusindo. All rights reserved.</p>
+        <p class="text-slate-500">Servis Transparan, Dompet Aman • Surakarta</p>
+      </div>
+    </div>
+
+    <!-- Interactive Halftone "virillos" Half-Cut Footer Display -->
+    <div class="virillos-halftone-wrap mt-8">
+      <canvas id="virillos-halftone-canvas" aria-label="virillos"></canvas>
+    </div>
+  </footer>
+
+  <!-- Floating Night Mode Toggle (21st.dev ThemeToggle Style, Fixed right above Chat WhatsApp) -->
+  <div id="night-mode-toggle"
+       role="button"
+       tabindex="0"
+       aria-label="Toggle Night Mode"
+       title="Toggle Night Mode"
+       class="flex w-20 h-10 p-1.5 rounded-full transition-all duration-300 bg-zinc-950 border border-zinc-800 shadow-lg">
+    <div class="flex justify-between items-center w-full">
+      <div id="theme-knob" class="flex justify-center items-center w-7 h-7 rounded-full transition-transform duration-300 transform translate-x-10 bg-zinc-800">
+        <svg id="knob-sun" class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <svg id="knob-moon" class="w-4 h-4 text-gray-800 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </div>
+      <div id="theme-slot" class="flex justify-center items-center w-7 h-7 rounded-full transition-transform duration-300 transform -translate-x-10">
+        <svg id="slot-moon" class="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+        <svg id="slot-sun" class="w-4 h-4 text-gray-500 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Sandbox Button (Fixed Bottom-Left) -->
+  <a id="floating-sandbox"
+     href="sandbox.html"
+     aria-label="Open macOS Asset Sandbox"
+     class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
+    <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+    </svg>
+    <span>sandbox</span>
+  </a>
+
+  <!-- Floating Quick WhatsApp Button (Word-by-Word Morph: "Chat WhatsApp" -> "Contact Now") -->
+  <a id="floating-wa" 
+     href="https://wa.me/6285776291336?text=Halo%20SkyNet%20Solusindo,%20saya%20ingin%20konsultasi%20servis" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="hidden sm:inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider">
+    <svg class="w-4 h-4 fill-current text-emerald-400 flex-shrink-0" viewBox="0 0 24 24">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+    </svg>
+    <div class="float-wa-content">
+      <span class="float-word-orig">
+        <span class="float-word">Chat</span>
+        <span class="float-word">WhatsApp</span>
+      </span>
+      <span class="float-word-hover">
+        <span class="float-contact-word">Contact</span>
+        <span class="float-contact-word">Now</span>
+      </span>
+    </div>
+  </a>
+
+  <!-- Interactive Lightbox Modal -->
+  <div id="image-modal" class="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
+    <div class="modal-backdrop absolute inset-0"></div>
+    <div class="relative z-10 max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between p-4 border-b border-slate-100 bg-slate-50/80">
+        <p id="modal-caption" class="text-sm font-bold text-slate-800 truncate pr-4">Dokumentasi Servis SkyNet Solusindo</p>
+        <button id="modal-close" class="p-2 rounded-full text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 flex items-center justify-center bg-slate-100/50 max-h-[75vh]">
+        <img id="modal-img" src="" alt="Preview Dokumentasi" class="max-h-[70vh] w-auto max-w-full object-contain rounded-2xl shadow-sm" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="main.js"></script>
+</body>
+</html>

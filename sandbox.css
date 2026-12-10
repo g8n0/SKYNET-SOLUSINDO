@@ -1,0 +1,702 @@
+/* ==========================================================================
+   SkyNet OS — 1:1 macOS Liquid Glass Sandbox Stylesheet
+   ========================================================================== */
+
+:root {
+  --sb-text: #0F172A;
+  --sb-win-bg: rgba(255, 255, 255, 0.66);
+  --sb-win-border: rgba(255, 255, 255, 0.62);
+  --sb-sidebar-bg: rgba(248, 250, 252, 0.52);
+  --sb-menubar-bg: rgba(255, 255, 255, 0.38);
+  --sb-menubar-text: #0F172A;
+  --sb-input-bg: rgba(15, 23, 42, 0.08);
+  --sb-glass-specular: inset 0 1px 0.5px rgba(255, 255, 255, 0.65),
+                       inset 0 -1px 0.5px rgba(255, 255, 255, 0.18);
+}
+
+html.night-mode {
+  --sb-text: #F8FAFC;
+  --sb-win-bg: rgba(22, 24, 30, 0.64);
+  --sb-win-border: rgba(255, 255, 255, 0.18);
+  --sb-sidebar-bg: rgba(12, 14, 18, 0.48);
+  --sb-menubar-bg: rgba(12, 14, 18, 0.42);
+  --sb-menubar-text: #F8FAFC;
+  --sb-input-bg: rgba(255, 255, 255, 0.12);
+  --sb-glass-specular: inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+                       inset 0 -1px 0.5px rgba(255, 255, 255, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.macos-desktop {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+  color: var(--sb-text);
+  min-height: 100vh;
+  margin: 0;
+  background: #0B1120;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   NATIVE WALLPAPER (background.jpg) WITH SUBTLE PARALLAX
+   ========================================================================== */
+.macos-wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #090D16;
+}
+
+.wallpaper-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.03) translate(var(--wp-x, 0px), var(--wp-y, 0px));
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  will-change: transform;
+}
+
+html.night-mode .wallpaper-photo {
+  filter: brightness(0.76) contrast(1.06) saturate(1.1);
+}
+
+.wallpaper-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+/* ==========================================================================
+   MACOS LIQUID GLASS MENU BAR
+   ========================================================================== */
+#macos-menubar {
+  background: var(--sb-menubar-bg);
+  color: var(--sb-menubar-text);
+  backdrop-filter: blur(36px) saturate(200%);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.menubar-pill {
+  transition: background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.12s ease;
+}
+
+.menubar-pill:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.menubar-pill:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   DESKTOP SHORTCUT ICONS
+   ========================================================================== */
+.desktop-shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 92px;
+  padding: 0.45rem 0.35rem;
+  border-radius: 0.85rem;
+  border: 1px solid transparent;
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.2s ease,
+              transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.desktop-shortcut:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(12px);
+  transform: translateY(-2px);
+}
+
+.desktop-shortcut:active {
+  transform: scale(0.95);
+}
+
+.desktop-shortcut .shortcut-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.desktop-shortcut .mac-drive-icon {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.85), rgba(37, 99, 235, 0.9));
+  backdrop-filter: blur(16px);
+}
+
+.desktop-shortcut .mac-folder-icon {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.38);
+}
+
+.desktop-shortcut span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-align: center;
+  line-height: 1.25;
+  padding: 1px 6px;
+  border-radius: 5px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75), 0 0 1px rgba(0, 0, 0, 0.9);
+}
+
+/* ==========================================================================
+   MACOS LIQUID GLASS WINDOWS & GENIE/SPRING ANIMATIONS
+   ========================================================================== */
+.mac-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--sb-win-bg);
+  border: 0.5px solid var(--sb-win-border);
+  backdrop-filter: blur(42px) saturate(195%);
+  -webkit-backdrop-filter: blur(42px) saturate(195%);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.35),
+              var(--sb-glass-specular);
+  transform-origin: center bottom;
+  animation: macWindowOpen 0.34s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.34s cubic-bezier(0.22, 1.25, 0.36, 1),
+              box-shadow 0.25s ease;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 128px);
+}
+
+.mac-window.is-focused {
+  box-shadow: 0 36px 85px -15px rgba(0, 0, 0, 0.55),
+              0 0 0 0.5px rgba(255, 255, 255, 0.38),
+              var(--sb-glass-specular);
+}
+
+.mac-window.is-dragging {
+  transition: none !important;
+}
+
+@keyframes macWindowOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.mac-window.is-maximized {
+  top: 8px !important;
+  left: 12px !important;
+  width: calc(100vw - 24px) !important;
+  height: calc(100vh - 128px) !important;
+  border-radius: 14px;
+}
+
+.mac-window.is-minimized {
+  opacity: 0 !important;
+  transform: scale(0.28) translateY(340px) skewX(-6deg) !important;
+  pointer-events: none !important;
+}
+
+.mac-titlebar {
+  height: 44px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.5px solid rgba(148, 163, 184, 0.22);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, transparent 100%);
+  cursor: grab;
+  flex-shrink: 0;
+}
+
+.mac-titlebar:active {
+  cursor: grabbing;
+}
+
+/* Traffic Lights with 1:1 macOS Hover Glyphs */
+.traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tl-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 0.5px solid rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.15s cubic-bezier(0.22, 1.4, 0.36, 1), filter 0.15s ease;
+}
+
+.tl-btn span {
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.68);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.traffic-lights:hover .tl-btn span {
+  opacity: 1;
+}
+
+.tl-btn:active {
+  transform: scale(0.88);
+}
+
+.tl-close { background: #FF5F56; }
+.tl-min   { background: #FFBD2E; }
+.tl-max   { background: #27C93F; }
+
+.mac-sidebar {
+  background: var(--sb-sidebar-bg);
+  backdrop-filter: blur(24px);
+  flex-shrink: 0;
+}
+
+.sidebar-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.sidebar-item:hover {
+  background: rgba(148, 163, 184, 0.18);
+}
+
+.sidebar-item.is-active {
+  background: rgba(14, 165, 233, 0.24);
+  color: #0284C7;
+  font-weight: 700;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.35);
+}
+
+html.night-mode .sidebar-item.is-active {
+  background: rgba(56, 189, 248, 0.26);
+  color: #38BDF8;
+}
+
+.sidebar-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.22);
+  flex-shrink: 0;
+}
+
+.mac-input {
+  background: var(--sb-input-bg);
+  color: var(--sb-text);
+  border: 0.5px solid rgba(148, 163, 184, 0.28);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mac-input:focus {
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+/* ==========================================================================
+   FINDER ASSET CARDS & LIST ROWS
+   ========================================================================== */
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 14px;
+}
+
+.asset-card {
+  position: relative;
+  border-radius: 12px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.38);
+  border: 0.5px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.24s cubic-bezier(0.22, 1.35, 0.36, 1),
+              background-color 0.2s ease,
+              box-shadow 0.22s ease;
+}
+
+html.night-mode .asset-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.asset-card:hover {
+  transform: translateY(-3px) scale(1.015);
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.22);
+}
+
+html.night-mode .asset-card:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.asset-card.is-selected {
+  outline: 2px solid #0EA5E9;
+  background: rgba(14, 165, 233, 0.14);
+}
+
+.asset-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.12);
+  position: relative;
+}
+
+.asset-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.asset-card:hover .asset-thumb img {
+  transform: scale(1.04);
+}
+
+.asset-quick-actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.asset-card:hover .asset-quick-actions,
+.asset-list-row:hover .asset-quick-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.asset-action-pill {
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+  background: rgba(15, 23, 42, 0.82);
+  color: #FFFFFF;
+  border: 0.5px solid rgba(255, 255, 255, 0.25);
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.asset-action-pill:active { transform: scale(0.93); }
+.asset-action-pill.danger:hover { background: #E11D48; }
+.asset-action-pill.recover:hover { background: #059669; }
+
+.asset-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border-bottom: 0.5px solid rgba(148, 163, 184, 0.15);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.asset-list-row:hover {
+  background: rgba(148, 163, 184, 0.18);
+}
+
+/* ==========================================================================
+   HOLO STUDIO 3D CARD (PURE PRISMATIC LIQUID GLASS GLARE - TANPA HOLO.JPG)
+   ========================================================================== */
+.sb-holo-scene {
+  perspective: 1100px;
+  width: 100%;
+  max-width: 390px;
+}
+
+.sb-holo-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.586 / 1;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1.25, 0.36, 1);
+  cursor: grab;
+}
+
+.sb-holo-card.is-dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+.sb-holo-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.48),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.sb-holo-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sb-holo-back {
+  transform: rotateY(180deg);
+}
+
+.sb-holo-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    240px circle at var(--sb-holo-x, 50%) var(--sb-holo-y, 50%),
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(56, 189, 248, 0.28) 32%,
+    rgba(192, 132, 252, 0.18) 56%,
+    transparent 80%
+  );
+  opacity: var(--sb-holo-op, 0.85);
+}
+
+/* ==========================================================================
+   CONTEXT MENU & SPOTLIGHT
+   ========================================================================== */
+#mac-context-menu {
+  background: var(--sb-win-bg);
+  border: 0.5px solid var(--sb-win-border);
+  color: var(--sb-text);
+  box-shadow: 0 18px 40px -8px rgba(0, 0, 0, 0.38), var(--sb-glass-specular);
+  animation: macMenuPop 0.16s cubic-bezier(0.22, 1.3, 0.36, 1);
+}
+
+@keyframes macMenuPop {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.ctx-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 7px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.ctx-item:hover {
+  background: #0EA5E9;
+  color: #FFFFFF;
+}
+
+.spotlight-box {
+  background: var(--sb-win-bg);
+  color: var(--sb-text);
+  box-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.55), var(--sb-glass-specular);
+  animation: macWindowOpen 0.24s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+/* ==========================================================================
+   1:1 macOS LIQUID GLASS DOCK & COSINE WAVE SPRING PHYSICS
+   ========================================================================== */
+.macos-dock-container {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 9px 14px 8px;
+  border-radius: 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(20, 24, 34, 0.32) 100%
+  );
+  border: 0.5px solid rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(44px) saturate(210%) brightness(1.06);
+  -webkit-backdrop-filter: blur(44px) saturate(210%) brightness(1.06);
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.5),
+              0 0 0 0.5px rgba(0, 0, 0, 0.25),
+              inset 0 1px 1px rgba(255, 255, 255, 0.65),
+              inset 0 -1px 1px rgba(255, 255, 255, 0.18);
+  transition: padding 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dock-glass-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  pointer-events: none;
+  background: radial-gradient(
+    180px circle at var(--dock-mouse-x, 50%) 0%,
+    rgba(255, 255, 255, 0.32) 0%,
+    transparent 75%
+  );
+  opacity: var(--dock-sheen-op, 0);
+  transition: opacity 0.25s ease;
+}
+
+.dock-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(48px * var(--dock-scale, 1));
+  margin: 0 calc((var(--dock-scale, 1) - 1) * 4px);
+  transform-origin: bottom center;
+  transform: translateY(var(--dock-lift, 0px));
+  transition: width 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+              margin 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: width, transform;
+  text-decoration: none;
+}
+
+.macos-dock-container.is-resetting .dock-item {
+  transition: width 0.36s cubic-bezier(0.22, 1.28, 0.36, 1),
+              margin 0.36s cubic-bezier(0.22, 1.28, 0.36, 1),
+              transform 0.36s cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+
+.dock-icon-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 24%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.42),
+              inset 0 1px 0.5px rgba(255, 255, 255, 0.55),
+              inset 0 -1px 1px rgba(0, 0, 0, 0.2);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.dock-item:active .dock-icon-box {
+  filter: brightness(0.84);
+  transform: scale(0.94);
+}
+
+/* 1:1 macOS App Launch Bounce */
+.dock-item.is-bouncing .dock-icon-box {
+  animation: macDockBounce 0.65s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+@keyframes macDockBounce {
+  0%, 100% { transform: translateY(0); }
+  30%      { transform: translateY(-22px); }
+  55%      { transform: translateY(0); }
+  78%      { transform: translateY(-9px); }
+}
+
+.dock-tooltip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px) scale(0.95);
+  padding: 4px 11px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(24, 26, 32, 0.78);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: #FFFFFF;
+  border: 0.5px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.16s cubic-bezier(0.22, 1.3, 0.36, 1);
+}
+
+.dock-item:hover .dock-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.dock-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.dock-item.is-open .dock-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dock-divider {
+  width: 1px;
+  height: 38px;
+  align-self: center;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  margin: 0 4px;
+}
+
+#dock-trash-btn.drop-ready .dock-icon-box {
+  outline: 2px solid #F43F5E;
+  transform: scale(1.14);
+}
+
+@media (max-width: 640px) {
+  .macos-dock-container {
+    gap: 6px;
+    padding: 7px 10px 6px;
+    border-radius: 20px;
+  }
+  .dock-item {
+    width: calc(40px * var(--dock-scale, 1));
+  }
+}
